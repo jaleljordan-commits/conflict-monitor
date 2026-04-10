@@ -1,0 +1,52 @@
+{
+  "appTitle": "Global Conflict Monitor",
+  "nav": {
+    "conflicts": "Conflicts",
+    "countries": "Countries",
+    "about": "About"
+  },
+  "footer": {
+    "description": "Monitoring global conflicts in real time"
+  },
+  "conflicts": {
+    "title": "Active Conflicts",
+    "search": "Search conflicts...",
+    "create": "Create Conflict",
+    "noData": "No conflicts available",
+    "loading": "Loading conflicts...",
+    "error": "Error loading conflicts",
+    "status": "Status",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "country": "Country",
+    "factions": "Factions",
+    "events": "Events",
+    "details": "View Details",
+    "delete": "Delete",
+    "edit": "Edit"
+  },
+  "countries": {
+    "title": "Countries",
+    "noData": "No countries available",
+    "loading": "Loading countries...",
+    "code": "Code",
+    "name": "Name",
+    "conflicts": "Conflicts"
+  },
+  "about": {
+    "title": "About Global Monitor",
+    "description": "A tool to monitor and analyze global conflicts"
+  },
+  "button": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "back": "Back"
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "RESOLVED": "Resolved",
+    "ONGOING": "Ongoing",
+    "INACTIVE": "Inactive"
+  }
+}

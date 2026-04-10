@@ -1,0 +1,223 @@
+ ÁRBOL VISUAL COMPLETO - Frontend+vue
+
+Frontend+vue/
+
+  DOCUMENTACIÓN Y GUÍAS
+    README.md ........................... Documentación completa del proyecto
+    QUICKSTART.md ....................... Guía de inicio rápido (3 pasos)
+    EJEMPLOS_CODIGO.md .................. Ejemplos de cada requisito técnico
+    ESTRUCTURA_PROYECTO.md .............. Índice y mapeo de archivos
+    DEPLOYMENT.md ....................... Guías de deploy en producción
+    RESUMEN_FINAL.md .................... Resumen de todo lo creado
+    PROYECTO_COMPLETADO.txt ............ Este proyecto está completo!
+
+  CONFIGURACIÓN
+    package.json ........................ Dependencias npm (Vue, Pinia, etc)
+     vite.config.js ..................... Configuración Vite + proxy API
+    index.html ......................... HTML principal
+    .gitignore ......................... Archivos a ignorar en Git
+    .env.example ....................... Template de variables entorno
+
+  SCRIPTS
+    setup.sh ........................... Script de instalación rápida
+
+  src/ ..................................  CÓDIGO PRINCIPAL
+
+     main.js ............................ Punto de entrada (inicializa la app)
+     App.vue ............................ Componente raíz (layout principal)
+
+     views/ ............................. VISTAS PRINCIPALES (4)
+       ConflictList.vue ................ Página inicio: listado conflictos
+                                           • Búsqueda tiempo real (v-model)
+                                           • Estadísticas (Computed)
+                                           • Crear conflicto (modal)
+                                           • Estados: loading, error, empty (v-if)
+
+       ConflictDetail.vue .............. Página detalle: info completa
+                                           • Rutas dinámicas (/conflicts/:id)
+                                           • Facciones e eventos
+                                           • Timeline visual
+
+       CountryList.vue ................. Página países con banderas
+                                           • Grid responsive
+                                           • Search en tiempo real
+                                           • Contadores conflictos
+
+      ℹ  About.vue ....................... Página información proyecto
+                                            • Requisitos implementados
+                                            • Tecnologías utilizadas
+
+     components/ ........................ COMPONENTES REUTILIZABLES (10)
+
+       SearchBar.vue ................... Buscador con v-model
+                                           • v-model: búsqueda bidireccional
+                                           • Limpieza de búsqueda
+                                           • Usado en: ConflictList, CountryList
+
+       ConflictCard.vue ............... Tarjeta de conflicto (Props + Emits)
+                                           • Props: recibe datos conflicto
+                                           • Emits: evento delete
+                                           • v-bind: clases dinámicas
+                                           • Banderas automáticas
+                                           • v-if: condiciones visuales
+
+        CountryCard.vue ............... Tarjeta país con <slot>
+                                           • <slot>: contenido flexible
+                                           • Banderas automáticas
+                                           • Reutilizable
+
+       StatsDisplay.vue ............... Mostrador de estadísticas
+                                           • Props: recibe stats
+                                           • Computed: datos derivados
+                                           • Cards con información
+
+        ConflictFilter.vue ............ Filtros avanzados
+                                           • Filtrar por estado
+                                           • Ordenar resultados
+                                           • Interfaz colapsable
+
+       Pagination.vue ................ Paginación
+                                           • Navegación por páginas
+                                           • Disabled states
+                                           • Contador actual/total
+
+       DateRangePicker.vue ........... Selector rango fechas
+                                           • Filtro por período
+                                           • Limpiar selección
+                                           • Input de fechas
+
+      ⏳ LoadingSpinner.vue ............ Indicador de carga
+                                           • Spinner animado
+                                           • Mensaje customizable
+                                           • Estados loading
+
+       Toast.vue ..................... Notificaciones toast
+                                           • Tipos: success, error, warning, info
+                                           • Auto-cierre con duración
+                                           • Animaciones suaves
+
+       Modal.vue ..................... Diálogos modales
+                                           • Overlay oscuro
+                                           • Slots para header, body, footer
+                                           • Animaciones de entrada
+
+     stores/ ............................. PINIA STATE MANAGEMENT (2)
+
+        conflictStore.js .............. Store para conflictos
+                                           • State: conflicts, currentConflict
+                                           • Actions: fetch, create, update, delete
+                                           • Computed:
+                                             - filteredConflicts (búsqueda tiempo real)
+                                             - activeConflicts (contador)
+                                             - conflictStats (estadísticas)
+
+       countryStore.js ............... Store para países
+                                           • State: countries
+                                           • Actions: fetch
+                                           • Computed: filteredCountries
+
+     router/ ............................. VUE ROUTER
+        index.js ...................... Rutas dinámicas
+                                           • / → ConflictList
+                                           • /conflicts/:id → ConflictDetail
+                                           • /countries → CountryList
+                                           • /about → About
+
+     services/ .......................... INTEGRACIÓN API
+       api.js ......................... Cliente Axios + endpoints
+                                           • conflictService: CRUD conflictos
+                                           • countryService: CRUD países
+                                           • eventService: eventos
+                                           • factionService: facciones
+
+     i18n/ .............................. INTERNACIONALIZACIÓN
+
+       index.js ....................... Lógica de i18n
+                                           • Cambio de idioma dinámico
+                                           • Persistencia en localStorage
+
+       locales/
+          ca.json ................... Traducciones Catalán
+          • conflictes, wars, faccions, etc
+
+          en.json ................... Traducciones English
+           • conflicts, countries, factions, etc
+
+     assets/ ............................. ESTILOS
+        style.css ....................... CSS Global
+                                            • Variables CSS
+                                            • Reset global
+                                            • Scrollbar personalizado
+                                            • Utility classes
+                                            • Media queries responsive
+
+ RESUMEN DE ARCHIVOS
+
+ Archivos Vue (.vue):        15
+   • 4 vistas
+   • 10 componentes
+   • 1 raíz
+
+ Archivos JavaScript (.js):  6
+   • main.js, router, stores, services, i18n
+
+ Archivos JSON (.json):      3
+   • package.json, ca.json, en.json
+
+ Archivos CSS (.css):        1
+   • Estilos globales
+
+ Documentación (.md):        6
+   • README, QUICKSTART, EJEMPLOS, etc
+
+ Configuración:              5
+   • vite.config.js, index.html, etc
+
+TOTAL: 36 archivos creados
+
+ DÓNDE ESTÁ CADA REQUISITO
+
+ v-model (Reactividad)
+   → src/components/SearchBar.vue
+
+ v-bind (Binding Dinámico)
+   → src/components/ConflictCard.vue (clases y atributos)
+
+ v-for (Renderización)
+   → src/views/ConflictList.vue (grid de conflictos)
+
+ v-if (Condicionales)
+   → src/views/ConflictList.vue (estados)
+
+ Props (Comunicación)
+   → src/components/ConflictCard.vue
+
+ Emits (Eventos)
+   → src/components/ConflictCard.vue
+
+ Computed Properties
+   → src/stores/conflictStore.js (filteredConflicts, stats)
+
+ Rutas Dinámicas
+   → src/router/index.js (/conflicts/:id)
+
+ Pinia Store
+   → src/stores/ (conflictStore, countryStore)
+
+ Slots
+   → src/components/CountryCard.vue
+
+ BONUS:
+ Banderas → Country Flags API CDN
+ Multidioma → Catalán + English (i18n)
+ Responsive → Mobile-first en todos los componentes
+
+ PRÓXIMOS PASOS
+
+1. cd /home/usuario/Descargas/Conflict\ monitor/Frontend+vue
+2. npm install
+3. npm run dev
+4. Abre http://localhost:5173
+
+¡Disfruta!
+

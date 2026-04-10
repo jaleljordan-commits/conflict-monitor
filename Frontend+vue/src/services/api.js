@@ -1,0 +1,89 @@
+import axios from 'axios'
+
+const API_BASE_URL = '/api'
+
+const apiClient = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+})
+
+const conflictService = {
+  getAllConflicts() {
+    return apiClient.get('/conflicts')
+  },
+  getConflictById(id) {
+    return apiClient.get(`/conflicts/${id}`)
+  },
+  createConflict(data) {
+    return apiClient.post('/conflicts', data)
+  },
+  updateConflict(id, data) {
+    return apiClient.put(`/conflicts/${id}`, data)
+  },
+  deleteConflict(id) {
+    return apiClient.delete(`/conflicts/${id}`)
+  }
+}
+
+const countryService = {
+  getAllCountries() {
+    return apiClient.get('/countries')
+  },
+  getCountryById(id) {
+    return apiClient.get(`/countries/${id}`)
+  },
+  createCountry(data) {
+    return apiClient.post('/countries', data)
+  },
+  updateCountry(id, data) {
+    return apiClient.put(`/countries/${id}`, data)
+  },
+  deleteCountry(id) {
+    return apiClient.delete(`/countries/${id}`)
+  }
+}
+
+const eventService = {
+  getAllEvents() {
+    return apiClient.get('/events')
+  },
+  getEventsByConflictId(conflictId) {
+    return apiClient.get(`/conflicts/${conflictId}/events`)
+  },
+  createEvent(data) {
+    return apiClient.post('/events', data)
+  },
+  updateEvent(id, data) {
+    return apiClient.put(`/events/${id}`, data)
+  },
+  deleteEvent(id) {
+    return apiClient.delete(`/events/${id}`)
+  }
+}
+
+const factionService = {
+  getAllFactions() {
+    return apiClient.get('/factions')
+  },
+  getFactionsByConflictId(conflictId) {
+    return apiClient.get(`/conflicts/${conflictId}/factions`)
+  },
+  createFaction(data) {
+    return apiClient.post('/factions', data)
+  },
+  updateFaction(id, data) {
+    return apiClient.put(`/factions/${id}`, data)
+  },
+  deleteFaction(id) {
+    return apiClient.delete(`/factions/${id}`)
+  }
+}
+
+export {
+  conflictService,
+  countryService,
+  eventService,
+  factionService
+}

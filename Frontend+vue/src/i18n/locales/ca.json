@@ -1,0 +1,52 @@
+{
+  "appTitle": "Monitor Global de Conflictes",
+  "nav": {
+    "conflicts": "Conflictes",
+    "countries": "Països",
+    "about": "Sobre nosaltres"
+  },
+  "footer": {
+    "description": "Monitoritzant conflictes globals en temps real"
+  },
+  "conflicts": {
+    "title": "Conflictes Actius",
+    "search": "Cercar conflictes...",
+    "create": "Crear Conflicte",
+    "noData": "No hi ha conflictes disponibles",
+    "loading": "Carregant conflictes...",
+    "error": "Error carregant conflictes",
+    "status": "Estat",
+    "startDate": "Data d'inici",
+    "endDate": "Data de finalització",
+    "country": "País",
+    "factions": "Faccions",
+    "events": "Ereignisses",
+    "details": "Més detalls",
+    "delete": "Eliminar",
+    "edit": "Editar"
+  },
+  "countries": {
+    "title": "Països",
+    "noData": "No hi ha països",
+    "loading": "Carregant països...",
+    "code": "Codi",
+    "name": "Nom",
+    "conflicts": "Conflictes"
+  },
+  "about": {
+    "title": "Sobre el Monitor Global",
+    "description": "Una eina per monitoritzar i analitzar conflictes globals"
+  },
+  "button": {
+    "save": "Guardar",
+    "cancel": "Cancel·lar",
+    "delete": "Eliminar",
+    "back": "Enrere"
+  },
+  "status": {
+    "ACTIVE": "Actiu",
+    "RESOLVED": "Resolt",
+    "ONGOING": "En curs",
+    "INACTIVE": "Inactiu"
+  }
+}
