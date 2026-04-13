@@ -1,7 +1,7 @@
 <template>
   <div class="stats-container">
     <div class="stat-card total">
-      <div class="stat-icon">📊</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">{{ t('conflicts.title') }}</p>
         <p class="stat-value">{{ stats.total }}</p>
@@ -9,7 +9,7 @@
     </div>
 
     <div class="stat-card active">
-      <div class="stat-icon">🔴</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Actius/En curs</p>
         <p class="stat-value">{{ stats.active }}</p>
@@ -17,7 +17,7 @@
     </div>
 
     <div class="stat-card resolved">
-      <div class="stat-icon">✅</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Resolts</p>
         <p class="stat-value">{{ stats.resolved }}</p>

@@ -33,19 +33,19 @@ export const useConflictStore = defineStore('conflict', () => {
   })
 
   // Actions
-  async function fetchConflicts() {
-    loading.value = true
-    error.value = null
-    try {
-      const response = await conflictService.getAllConflicts()
-      conflicts.value = response.data
-    } catch (err) {
-      error.value = err.message
-      console.error('Error fetching conflicts:', err)
-    } finally {
-      loading.value = false
-    }
+  const fetchConflicts = async () => {
+  loading.value = true
+  error.value = null
+  try {
+    const response = await conflictService.getAllConflicts()  // Cambia axios.get por conflictService.getAllConflicts()
+    conflicts.value = response.data
+  } catch (err) {
+    error.value = err.message
+    console.error('Error fetching conflicts:', err)
+  } finally {
+    loading.value = false
   }
+}
 
   async function fetchConflictById(id) {
     loading.value = true

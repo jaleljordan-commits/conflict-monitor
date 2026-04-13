@@ -9,80 +9,76 @@ const apiClient = axios.create({
   }
 })
 
-const conflictService = {
-  getAllConflicts() {
-    return apiClient.get('/conflicts')
-  },
-  getConflictById(id) {
-    return apiClient.get(`/conflicts/${id}`)
-  },
-  createConflict(data) {
+export const conflictService = {
+  getAllConflicts: () => apiClient.get('/v1/conflicts'),  
+
+  getConflictById: (id) => apiClient.get(`/conflicts/${id}`),
+  createConflict: (data) => {
     return apiClient.post('/conflicts', data)
   },
-  updateConflict(id, data) {
+  updateConflict: (id, data) => {
     return apiClient.put(`/conflicts/${id}`, data)
   },
-  deleteConflict(id) {
+  deleteConflict: (id) => {
     return apiClient.delete(`/conflicts/${id}`)
   }
 }
 
 const countryService = {
-  getAllCountries() {
+  getAllCountries: () => {
     return apiClient.get('/countries')
   },
-  getCountryById(id) {
+  getCountryById: (id) => {
     return apiClient.get(`/countries/${id}`)
   },
-  createCountry(data) {
+  createCountry: (data) => {
     return apiClient.post('/countries', data)
   },
-  updateCountry(id, data) {
+  updateCountry: (id, data) => {
     return apiClient.put(`/countries/${id}`, data)
   },
-  deleteCountry(id) {
+  deleteCountry: (id) => {
     return apiClient.delete(`/countries/${id}`)
   }
 }
 
 const eventService = {
-  getAllEvents() {
+  getAllEvents: () => {
     return apiClient.get('/events')
   },
-  getEventsByConflictId(conflictId) {
+  getEventsByConflictId: (conflictId) => {
     return apiClient.get(`/conflicts/${conflictId}/events`)
   },
-  createEvent(data) {
+  createEvent: (data) => {
     return apiClient.post('/events', data)
   },
-  updateEvent(id, data) {
+  updateEvent: (id, data) => {
     return apiClient.put(`/events/${id}`, data)
   },
-  deleteEvent(id) {
+  deleteEvent: (id) => {
     return apiClient.delete(`/events/${id}`)
   }
 }
 
 const factionService = {
-  getAllFactions() {
+  getAllFactions: () => {
     return apiClient.get('/factions')
   },
-  getFactionsByConflictId(conflictId) {
+  getFactionsByConflictId: (conflictId) =>   {
     return apiClient.get(`/conflicts/${conflictId}/factions`)
   },
-  createFaction(data) {
+  createFaction: (data) => {
     return apiClient.post('/factions', data)
   },
-  updateFaction(id, data) {
+  updateFaction: (id, data) => {
     return apiClient.put(`/factions/${id}`, data)
   },
-  deleteFaction(id) {
+  deleteFaction: (id) => {
     return apiClient.delete(`/factions/${id}`)
   }
 }
 
 export {
-  conflictService,
   countryService,
   eventService,
   factionService

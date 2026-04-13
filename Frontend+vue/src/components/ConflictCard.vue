@@ -9,7 +9,7 @@
 
     <div class="card-body">
       <div class="info-row">
-        <span class="label">🌍 {{ t('conflicts.country') }}:</span>
+        <span class="label">{{ t('conflicts.country') }}:</span>
         <span class="value">
           <img v-if="conflict.country?.code" :src="getFlagUrl(conflict.country.code)" :alt="conflict.country.name" class="flag-icon" />
           {{ conflict.country?.name }}
@@ -17,22 +17,22 @@
       </div>
 
       <div class="info-row">
-        <span class="label">📅 {{ t('conflicts.startDate') }}:</span>
+        <span class="label">{{ t('conflicts.startDate') }}:</span>
         <span class="value">{{ formatDate(conflict.startDate) }}</span>
       </div>
 
       <div v-if="conflict.endDate" class="info-row">
-        <span class="label">🏁 {{ t('conflicts.endDate') }}:</span>
+        <span class="label">{{ t('conflicts.endDate') }}:</span>
         <span class="value">{{ formatDate(conflict.endDate) }}</span>
       </div>
 
       <div v-if="conflict.factions && conflict.factions.length > 0" class="info-row">
-        <span class="label">⚔️ {{ t('conflicts.factions') }}:</span>
+        <span class="label">{{ t('conflicts.factions') }}:</span>
         <span class="value">{{ conflict.factions.length }}</span>
       </div>
 
       <div v-if="conflict.events && conflict.events.length > 0" class="info-row">
-        <span class="label">📰 {{ t('conflicts.events') }}:</span>
+        <span class="label">{{ t('conflicts.events') }}:</span>
         <span class="value">{{ conflict.events.length }}</span>
       </div>
     </div>
@@ -42,7 +42,7 @@
         {{ t('conflicts.details') }}
       </router-link>
       <button @click="$emit('delete')" class="btn btn-danger">
-        🗑️ {{ t('conflicts.delete') }}
+        {{ t('conflicts.delete') }}
       </button>
     </div>
   </div>
@@ -74,10 +74,10 @@ const formatDate = (date) => {
 
 const getStatusLabel = (status) => {
   const labels = {
-    'ACTIVE': '🔴 Actiu',
-    'RESOLVED': '✅ Resolt',
-    'ONGOING': '🟠 En curs',
-    'INACTIVE': '⚪ Inactiu'
+    'ACTIVE': 'Actiu',
+    'RESOLVED': 'Resolt',
+    'ONGOING': 'En curs',
+    'INACTIVE': 'Inactiu'
   }
   return labels[status] || status
 }

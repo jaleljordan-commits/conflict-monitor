@@ -53,7 +53,7 @@
 
     <!-- Error State -->
     <div v-else-if="conflictStore.error" class="error-state">
-      <p>❌ {{ t('conflicts.error') }}: {{ conflictStore.error }}</p>
+      <p>{{ t('conflicts.error') }}: {{ conflictStore.error }}</p>
     </div>
 
     <!-- Empty State -->
@@ -112,9 +112,9 @@ const submitForm = async () => {
       ...formData
     })
     closeForm()
-    alert('✅ Conflicte creat correctament!')
+    alert('Conflicte creat correctament!')
   } catch (err) {
-    alert('❌ Error en crear el conflicte')
+    alert('Error en crear el conflicte')
   }
 }
 
@@ -122,9 +122,9 @@ const deleteConflict = async (id) => {
   if (confirm('¿Estàs segur que vols eliminar aquest conflicte?')) {
     try {
       await conflictStore.deleteConflict(id)
-      alert('✅ Conflicte eliminat!')
+      alert('Conflicte eliminat!')
     } catch (err) {
-      alert('❌ Error al eliminar')
+      alert('Error al eliminar')
     }
   }
 }

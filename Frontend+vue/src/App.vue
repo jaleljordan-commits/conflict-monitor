@@ -2,16 +2,13 @@
   <div id="app" class="app-container">
     <header class="app-header">
       <div class="header-content">
-        <h1 class="app-title">🌍 {{ t('appTitle') }}</h1>
+        <h1 class="app-title">{{ t('appTitle') }}</h1>
         <nav class="app-nav">
           <router-link to="/" class="nav-link" :class="{ active: $route.path === '/' }">
             {{ t('nav.conflicts') }}
           </router-link>
           <router-link to="/countries" class="nav-link" :class="{ active: $route.path === '/countries' }">
             {{ t('nav.countries') }}
-          </router-link>
-          <router-link to="/about" class="nav-link" :class="{ active: $route.path === '/about' }">
-            {{ t('nav.about') }}
           </router-link>
           <select v-model="currentLanguage" class="language-selector">
             <option value="ca">Català</option>
@@ -51,7 +48,7 @@ watch(currentLanguage, (newLang) => {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #00008B;
 }
 
 .app-header {

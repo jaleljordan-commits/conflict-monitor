@@ -7,7 +7,7 @@
 
     <!-- Error -->
     <div v-else-if="conflictStore.error" class="error-state">
-      <p>❌ Error: {{ conflictStore.error }}</p>
+      <p>Error: {{ conflictStore.error }}</p>
       <router-link to="/" class="btn btn-secondary">{{ t('button.back') }}</router-link>
     </div>
 
@@ -15,7 +15,7 @@
     <div v-else-if="conflict" class="detail-container">
       <div class="detail-header">
         <router-link to="/" class="btn btn-secondary">← {{ t('button.back') }}</router-link>
-        <button @click="deleteConflict" class="btn btn-danger">🗑️ {{ t('conflicts.delete') }}</button>
+        <button @click="deleteConflict" class="btn btn-danger">{{ t('conflicts.delete') }}</button>
       </div>
 
       <div class="detail-card">
@@ -29,7 +29,7 @@
         <div class="card-body">
           <!-- Main Info -->
           <section class="detail-section">
-            <h2>📋 Informació General</h2>
+            <h2>Informació General</h2>
             <div class="info-grid">
               <div class="info-item">
                 <label>País</label>
@@ -41,12 +41,12 @@
 
               <div class="info-item">
                 <label>Data d'Inici</label>
-                <div class="value">📅 {{ formatDate(conflict.startDate) }}</div>
+                <div class="value">{{ formatDate(conflict.startDate) }}</div>
               </div>
 
               <div v-if="conflict.endDate" class="info-item">
                 <label>Data de Finalització</label>
-                <div class="value">🏁 {{ formatDate(conflict.endDate) }}</div>
+                <div class="value">{{ formatDate(conflict.endDate) }}</div>
               </div>
 
               <div class="info-item">
@@ -58,7 +58,7 @@
 
           <!-- Factions -->
           <section v-if="conflict.factions && conflict.factions.length > 0" class="detail-section">
-            <h2>⚔️ Faccions Implicades ({{ conflict.factions.length }})</h2>
+            <h2>Faccions Implicades ({{ conflict.factions.length }})</h2>
             <div class="factions-list">
               <div v-for="faction in conflict.factions" :key="faction.id" class="faction-item">
                 <h4>{{ faction.name }}</h4>
@@ -69,7 +69,7 @@
 
           <!-- Events -->
           <section v-if="conflict.events && conflict.events.length > 0" class="detail-section">
-            <h2>📰 Events ({{ conflict.events.length }})</h2>
+            <h2>Events ({{ conflict.events.length }})</h2>
             <div class="events-timeline">
               <div v-for="event in sortedEvents" :key="event.id" class="event-item">
                 <div class="event-date">{{ formatDate(event.eventDate) }}</div>
@@ -86,7 +86,7 @@
 
     <!-- Not Found -->
     <div v-else class="empty-state">
-      <p>❌ Conflicte no trobat</p>
+      <p>Conflicte no trobat</p>
       <router-link to="/" class="btn btn-secondary">{{ t('button.back') }}</router-link>
     </div>
   </div>
@@ -135,10 +135,10 @@ const getDuration = (startDate, endDate) => {
 
 const getStatusLabel = (status) => {
   const labels = {
-    'ACTIVE': '🔴 Actiu',
-    'RESOLVED': '✅ Resolt',
-    'ONGOING': '🟠 En curs',
-    'INACTIVE': '⚪ Inactiu'
+    'ACTIVE': 'Actiu',
+    'RESOLVED': 'Resolt',
+    'ONGOING': 'En curs',
+    'INACTIVE': 'Inactiu'
   }
   return labels[status] || status
 }
@@ -153,7 +153,7 @@ const deleteConflict = async () => {
       await conflictStore.deleteConflict(conflict.value.id)
       router.push('/')
     } catch (err) {
-      alert('❌ Error al eliminar')
+      alert('Error al eliminar')
     }
   }
 }

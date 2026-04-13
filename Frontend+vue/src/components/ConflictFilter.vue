@@ -1,7 +1,7 @@
 <template>
   <div class="conflict-filter">
     <div class="filter-header">
-      <h3>⚙️ Filtros</h3>
+      <h3>Filtros</h3>
       <button @click="toggleFilters" class="toggle-btn">
         {{ showFilters ? '−' : '+' }}
       </button>
@@ -12,10 +12,10 @@
         <label for="status-filter">Por Estado:</label>
         <select v-model="selectedStatus" id="status-filter">
           <option value="">-- Todos --</option>
-          <option value="ACTIVE">🔴 Actiu</option>
-          <option value="ONGOING">🟠 En curs</option>
-          <option value="RESOLVED">✅ Resolt</option>
-          <option value="INACTIVE">⚪ Inactiu</option>
+          <option value="ACTIVE">Actiu</option>
+          <option value="ONGOING">En curs</option>
+          <option value="RESOLVED">Resolt</option>
+          <option value="INACTIVE">Inactiu</option>
         </select>
       </div>
 

@@ -12,7 +12,7 @@
 
     <!-- Error -->
     <div v-else-if="countryStore.error" class="error-state">
-      <p>❌ {{ t('countries.noData') }}: {{ countryStore.error }}</p>
+      <p>{{ t('countries.noData') }}: {{ countryStore.error }}</p>
     </div>
 
     <!-- Empty -->
@@ -24,7 +24,7 @@
     <div v-else class="countries-grid">
       <CountryCard v-for="country in countryStore.filteredCountries" :key="country.id" :country="country">
         <div v-if="country.conflicts && country.conflicts.length > 0" class="conflicts-info">
-          <p>⚔️ {{ country.conflicts.length }} {{ t('countries.conflicts') }}</p>
+          <p>{{ country.conflicts.length }} {{ t('countries.conflicts') }}</p>
         </div>
       </CountryCard>
     </div>

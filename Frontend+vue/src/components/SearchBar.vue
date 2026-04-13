@@ -1,7 +1,7 @@
 <template>
   <div class="search-bar">
     <input
-      v-model="modelValue"
+      :value="modelValue"
       :placeholder="placeholder"
       type="text"
       class="search-input"

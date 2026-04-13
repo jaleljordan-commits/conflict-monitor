@@ -52,10 +52,10 @@ const close = () => {
 
 const getIcon = (type) => {
   const icons = {
-    success: '✅',
-    error: '❌',
-    warning: '⚠️',
-    info: 'ℹ️'
+    success: '',
+    error: '',
+    warning: '',
+    info: ''
   }
   return icons[type]
 }
