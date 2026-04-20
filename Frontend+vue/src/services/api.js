@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = '/api'
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -12,42 +12,42 @@ const apiClient = axios.create({
 export const conflictService = {
   getAllConflicts: () => apiClient.get('/v1/conflicts'),  
 
-  getConflictById: (id) => apiClient.get(`/conflicts/${id}`),
+  getConflictById: (id) => apiClient.get(`/v1/conflicts/${id}`),
   createConflict: (data) => {
-    return apiClient.post('/conflicts', data)
+    return apiClient.post('/v1/conflicts', data)
   },
   updateConflict: (id, data) => {
-    return apiClient.put(`/conflicts/${id}`, data)
+    return apiClient.put(`/v1/conflicts/${id}`, data)
   },
   deleteConflict: (id) => {
-    return apiClient.delete(`/conflicts/${id}`)
+    return apiClient.delete(`/v1/conflicts/${id}`)
   }
 }
 
 const countryService = {
   getAllCountries: () => {
-    return apiClient.get('/countries')
+    return apiClient.get('/v1/countries')
   },
   getCountryById: (id) => {
-    return apiClient.get(`/countries/${id}`)
+    return apiClient.get(`/v1/countries/${id}`)
   },
   createCountry: (data) => {
-    return apiClient.post('/countries', data)
+    return apiClient.post('/v1/countries', data)
   },
   updateCountry: (id, data) => {
-    return apiClient.put(`/countries/${id}`, data)
+    return apiClient.put(`/v1/countries/${id}`, data)
   },
   deleteCountry: (id) => {
-    return apiClient.delete(`/countries/${id}`)
+    return apiClient.delete(`/v1/countries/${id}`)
   }
 }
 
 const eventService = {
   getAllEvents: () => {
-    return apiClient.get('/events')
+    return apiClient.get('/v1/events')
   },
   getEventsByConflictId: (conflictId) => {
-    return apiClient.get(`/conflicts/${conflictId}/events`)
+    return apiClient.get(`/v1/conflicts/${conflictId}/events`)
   },
   createEvent: (data) => {
     return apiClient.post('/events', data)

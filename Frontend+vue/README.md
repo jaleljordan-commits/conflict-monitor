@@ -47,29 +47,70 @@ proxy: {
 }
 ```
 
-##  Ejecutar la Aplicación
+##  Despliegue en Producción
 
-### Modo Desarrollo
+### Arquitectura
 
-```bash
-npm run dev
+- **Frontend**: Vue 3 SPA desplegado en Vercel
+- **Backend**: Spring Boot API desplegado en Railway
+- **Base de Datos**: PostgreSQL en Supabase
+
+### URL Pública
+
+[https://global-conflict-monitor.vercel.app](https://global-conflict-monitor.vercel.app) (ejemplo, reemplaza con tu URL real)
+
+### Variables de Entorno
+
+Para desarrollo local, crea un archivo `.env`:
+
+```
+VITE_API_URL=http://localhost:8080
 ```
 
-La aplicación estará disponible en `http://localhost:5173`
+Para producción en Vercel, configura las variables en el panel de Vercel:
 
-### Modo Build (Producción)
+- `VITE_API_URL`: URL de tu backend desplegado (ej: https://conflict-tracker-production.up.railway.app)
 
-```bash
-npm run build
-```
+### Configuración SPA Routing
 
-Genera una carpeta `dist/` con los archivos optimizados.
+El archivo `vercel.json` asegura que todas las rutas se redirijan a `index.html` para evitar errores 404 en refrescos de página.
 
-### Preview de Producción
+### Modificaciones Realizadas
 
-```bash
-npm run preview
-```
+#### Frontend (Vue 3)
+- **Cambio en `api.js`**: Cambié `API_BASE_URL` de `/api` a `import.meta.env.VITE_API_URL || '/api'` para usar variables de entorno.
+- **Archivo `.env`**: Creado para desarrollo local con `VITE_API_URL=http://localhost:8080`.
+- **Archivo `vercel.json`**: Creado para configuración de SPA routing en Vercel.
+- **Error inicial**: En producción, las rutas como `/conflicts/1` daban 404 al refrescar. **Solución**: Agregué `vercel.json` con rewrites para redirigir todo a `index.html`.
+
+#### Backend (Spring Boot)
+- **Dependencia PostgreSQL**: Agregué `<dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId></dependency>` en `pom.xml`.
+- **Configuración de BD**: Cambié `application.properties` para usar variables de entorno (`${DATABASE_URL}`, `${DB_USERNAME}`, etc.).
+- **Configuración CORS**: Creada clase `CorsConfig.java` que lee `CORS_ALLOWED_ORIGINS` de env vars, por defecto `http://localhost:5173`.
+- **Error inicial**: CORS bloqueaba peticiones del frontend en producción. **Solución**: Configuré CORS para permitir el dominio de Vercel específicamente, no `*`.
+
+### Instrucciones para Nuevo Despliegue
+
+1. **Base de Datos (Supabase)**:
+   - Crea proyecto en Supabase
+   - Copia la connection string (postgresql://...)
+   - Ejecuta `schema.sql` y `data.sql` en el SQL editor de Supabase
+
+2. **Backend (Railway)**:
+   - Conecta tu repo de GitHub
+   - Configura variables de entorno:
+     - `DATABASE_URL`: Connection string de Supabase
+     - `DB_DRIVER`: org.postgresql.Driver
+     - `DB_USERNAME`: (extraído de URL)
+     - `DB_PASSWORD`: (extraído de URL)
+     - `JPA_DIALECT`: org.hibernate.dialect.PostgreSQLDialect
+     - `DDL_AUTO`: validate
+     - `CORS_ALLOWED_ORIGINS`: https://tu-frontend.vercel.app
+     - `PORT`: 8080
+
+3. **Frontend (Vercel)**:
+   - Conecta tu repo de GitHub
+   - Configura variable de entorno: `VITE_API_URL`: https://tu-backend.railway.app
 
 ##  Requisitos Técnicos Implementados
 
