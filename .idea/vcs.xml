@@ -3,5 +3,6 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/Frontend+vue" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/conflict-tradker-master/demo" vcs="Git" />
   </component>
 </project>

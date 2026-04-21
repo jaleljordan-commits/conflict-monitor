@@ -2,11 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="8d682e52-ff1f-4c52-a696-c83d9d77b5a4" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Frontend+vue/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend+vue/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend+vue/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend+vue/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend+vue/src/services/api.js" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend+vue/src/services/api.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend+vue/src/stores/conflictStore.js" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend+vue/src/stores/conflictStore.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend+vue/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend+vue/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.vscode/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/.vscode/settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/conflict-tradker-master/demo/.mvn/wrapper/maven-wrapper.properties.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/conflict-tradker-master/demo/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/conflict-tradker-master/demo/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/conflict-tradker-master/demo/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/conflict-tradker-master/demo/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,27 +19,27 @@
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="3Ccpmv8XCF1kVleyeiggOpsbUDO" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/usuario/Descargas/Conflict monitor",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/usuario/Descargas/Conflict monitor&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
